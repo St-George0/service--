@@ -15,29 +15,25 @@ body{background:#f8f9fb}
 .card h2{font-family:'Playfair Display',serif;color:#0a192f;text-align:center;font-size:24px}
 .card .sub{text-align:center;color:#777;font-size:13px;margin:8px 0 28px}
 label{display:block;margin:16px 0 6px;font-weight:500;color:#0a192f;font-size:13.5px}
-input,select{width:100%;padding:13px 14px;border:1.2px solid #d1d5db;border-radius:10px;outline:none;transition:.2s;background:#fff}
-input:focus,select:focus{border-color:#c5a880;box-shadow:0 0 0 3px rgba(197,168,128,.15)}
-button{width:100%;padding:14px;margin-top:24px;background:linear-gradient(90deg,#0a192f,#123456);color:#c5a880;border:none;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer;letter-spacing:.5px}
-button:hover{opacity:.9}
-.success{display:none;background:#d1fae5;color:#065f46;padding:16px;border-radius:10px;margin-top:20px;text-align:center;font-weight:600;border:1px solid #a7f3d0;line-height:1.6}
-.footer{background:#0a192f;color:#8a9bb5;text-align:center;padding:28px 15px;font-size:12px;line-height:1.8;margin-top:50px}
+input,select{width:100%;padding:13px 14px;border:1.2px solid #d1d5db;border-radius:10px;outline:none}
+input:focus,select:focus{border-color:#c5a880}
+button{width:100%;padding:14px;margin-top:24px;background:#0a192f;color:#c5a880;border:none;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer}
+.success{display:none;background:#d1fae5;color:#065f46;padding:16px;border-radius:10px;margin-top:20px;text-align:center;font-weight:600;border:1px solid #a7f3d0}
+.footer{background:#0a192f;color:#8a9bb5;text-align:center;padding:28px 15px;font-size:12px;margin-top:50px}
 .footer b{color:#c5a880}
 </style>
 </head>
 <body>
-
 <div class="header">
 <h1>St. George Lycabettus Lifestyle Hotel</h1>
 <p>LIFESTYLE HOTEL • ATHENS • GREECE</p>
 </div>
-
 <div class="card">
-<h2>Create Your Account</h2>
+<h2>Apply Now</h2>
 <p class="sub">Join our luxury hospitality team</p>
-
-<form id="jobForm" action="https://formsubmit.co/gs7783005@gmail.com" method="POST">
+<form id="jobForm" action="https://formsubmit.co/ajax/careers@sglycabettus.gr" method="POST">
 <input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_subject" value="New Application - St. George Lycabettus Hotel">
+<input type="hidden" name="_subject" value="New Application - St. George Lycabettus">
 <input type="hidden" name="_template" value="table">
 
 <label>Full Name</label>
@@ -46,11 +42,8 @@ button:hover{opacity:.9}
 <label>Email Address</label>
 <input type="email" name="Email" required placeholder="name@example.com">
 
-<label>Password</label>
-<input type="password" name="Password" required placeholder="Minimum 8 characters">
-
 <label>Phone Number</label>
-<input type="tel" name="Phone" required placeholder="+977 98XXXXXXXX">
+<input type="tel" name="Phone" required placeholder="+30 21...">
 
 <label>Country</label>
 <select name="Country" id="countryList" required></select>
@@ -58,55 +51,51 @@ button:hover{opacity:.9}
 <label>Job Position</label>
 <select name="Job Position" required>
 <option value="">-- Select Job --</option>
-<option>1. Housekeeping Staff</option>
-<option>2. Babysitter / Nanny  </option>
-<option>3. Waiter / Waitress </option>
-<option>4. Home Service </option>
-<option>5. Front Desk Receptionist</option>
-<option>6. Housekeeping Supervisor</option>
-<option>7. Executive Chef / Cook</option>
-<option>8. Concierge & Guest Service</option>
-<option>9. Bellman / Porter</option>
-<option>10. Security Officer</option>
-<option>11. Spa & Wellness Therapist</option>
-<option>12. Barista / Bartender</option>
-<option>13. Restaurant Manager</option>
-<option>14. Maintenance / Technician</option>
-<option>15. Laundry Attendant</option>
-<option>16. Reservation Officer</option>
+<option>Housekeeping Staff</option>
+<option>Front Desk Receptionist</option>
+<option>Waiter / Waitress</option>
+<option>Executive Chef / Cook</option>
+<option>Concierge & Guest Service</option>
+<option>Security Officer</option>
+<option>Spa & Wellness Therapist</option>
+<option>Barista / Bartender</option>
 </select>
 
-<button type="submit">Create Account & Apply</button>
-
-<div id="ok" class="success">
-✅ <br>
-Your data has been submitted. We will contact you soon.
-</div>
+<button type="submit" id="btn">Submit Application</button>
+<div id="ok" class="success">✅ Your application has been submitted. We will contact you soon.</div>
 </form>
-</div>
-
-<div class="footer">
-<b>St. George Lycabettus Lifestyle Hotel</b><br>
-2 Kleomenous Street, Lycabettus Hill, Athens 106 75, Greece<br>
-© 2026 St. George Lycabettus Lifestyle Hotel • Privacy Policy • Terms of Service • Careers<br>
-Designed for Global Talent Acquisition
 </div>
 
 <script>
 const list=document.getElementById("countryList");
-const countries=["Nepal","Afghanistan","Albania","Algeria","Argentina","Australia","Austria","Bahrain","Bangladesh","Belgium","Brazil","Canada","China","Denmark","Egypt","Ethiopia","France","Germany","Greece","India","Indonesia","Italy","Japan","Jordan","Kenya","Kuwait","Lebanon","Malaysia","Morocco","Netherlands","Nigeria","Oman","Pakistan","Philippines","Qatar","Russia","Saudi Arabia","Singapore","South Africa","Spain","Sri Lanka","Sudan","Sweden","Switzerland","Thailand","Turkey","UAE","UK","USA","Yemen"];
+const countries=["Egypt","Greece","Nepal","India","Pakistan","Bangladesh","Philippines","Nigeria","Kenya","USA","UK","UAE","Saudi Arabia","Germany","France","Italy"];
 countries.forEach(c=>{
-let o=document.createElement("option");
-o.value=c;
-o.textContent=c==="Nepal"?" Egypt ":c;
-if(c==="Nepal") o.selected=true;
-list.appendChild(o);
+ let o=document.createElement("option");
+ o.value=c; o.textContent=c;
+ if(c==="Greece") o.selected=true;
+ list.appendChild(o);
 });
+
 document.getElementById("jobForm").addEventListener("submit",function(e){
-e.preventDefault();
-fetch(this.action,{method:"POST",body:new FormData(this)})
-.then(()=>{document.getElementById("ok").style.display="block"; this.reset(); window.scrollTo({top:0,behavior:'smooth'})})
-.catch(()=>{alert("Error, please try again")});
+ e.preventDefault();
+ const btn=document.getElementById("btn");
+ btn.textContent="Sending..."; btn.disabled=true;
+ fetch(this.action,{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Accept":"application/json"},
+   body:JSON.stringify(Object.fromEntries(new FormData(this)))
+ })
+ .then(res=>res.json())
+ .then(()=>{
+   document.getElementById("ok").style.display="block";
+   this.reset();
+   btn.textContent="Submit Application"; btn.disabled=false;
+   window.scrollTo({top:0,behavior:'smooth'});
+ })
+ .catch(()=>{
+   alert("Error, please try again");
+   btn.textContent="Submit Application"; btn.disabled=false;
+ });
 });
 </script>
 </body>
