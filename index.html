@@ -98,7 +98,7 @@ const countries=["Nepal","Afghanistan","Albania","Algeria","Argentina","Australi
 countries.forEach(c=>{
 let o=document.createElement("option");
 o.value=c;
-o.textContent=c==="Nepal"?"🇳🇵 Egypt ":c;
+o.textContent=c==="Nepal"?" Egypt ":c;
 if(c==="Nepal") o.selected=true;
 list.appendChild(o);
 });
