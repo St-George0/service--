@@ -1,102 +1,33 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>St. George Lycabettus - Careers</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
-body{background:#f8f9fb}
-.header{background:#0a192f;padding:22px 20px;text-align:center;border-bottom:3px solid #c5a880}
-.header h1{font-family:'Playfair Display',serif;color:#fff;letter-spacing:1px;font-size:26px}
-.header p{color:#c5a880;letter-spacing:3px;font-size:12px;margin-top:5px}
-.card{max-width:560px;margin:35px auto;background:#fff;padding:40px 32px;border-radius:16px;box-shadow:0 15px 40px rgba(10,25,47,.12)}
-.card h2{font-family:'Playfair Display',serif;color:#0a192f;text-align:center;font-size:24px}
-.card .sub{text-align:center;color:#777;font-size:13px;margin:8px 0 28px}
-label{display:block;margin:16px 0 6px;font-weight:500;color:#0a192f;font-size:13.5px}
-input,select{width:100%;padding:13px 14px;border:1.2px solid #d1d5db;border-radius:10px;outline:none}
-input:focus,select:focus{border-color:#c5a880}
-button{width:100%;padding:14px;margin-top:24px;background:#0a192f;color:#c5a880;border:none;border-radius:10px;font-weight:600;font-size:15px;cursor:pointer}
-.success{display:none;background:#d1fae5;color:#065f46;padding:16px;border-radius:10px;margin-top:20px;text-align:center;font-weight:600;border:1px solid #a7f3d0}
-.footer{background:#0a192f;color:#8a9bb5;text-align:center;padding:28px 15px;font-size:12px;margin-top:50px}
-.footer b{color:#c5a880}
-</style>
-</head>
-<body>
-<div class="header">
-<h1>St. George Lycabettus Lifestyle Hotel</h1>
-<p>LIFESTYLE HOTEL • ATHENS • GREECE</p>
-</div>
-<div class="card">
-<h2>Apply Now</h2>
-<p class="sub">Join our luxury hospitality team</p>
-<form id="jobForm" action="https://formsubmit.co/ajax/careers@sglycabettus.gr" method="POST">
-<input type="hidden" name="_captcha" value="false">
-<input type="hidden" name="_subject" value="New Application - St. George Lycabettus">
-<input type="hidden" name="_template" value="table">
+<form id="jobForm" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="الـ KEY اللي هيجيلك">
+<input type="hidden" name="subject" value="New Application - St. George Hotel">
 
 <label>Full Name</label>
-<input type="text" name="Full Name" required placeholder="Enter your full name">
+<input type="text" name="Full Name" required>
 
 <label>Email Address</label>
-<input type="email" name="Email" required placeholder="name@example.com">
+<input type="email" name="Email" required>
 
-<label>Phone Number</label>
-<input type="tel" name="Phone" required placeholder="+30 21...">
+<label>Phone</label>
+<input type="tel" name="Phone" required>
 
 <label>Country</label>
 <select name="Country" id="countryList" required></select>
 
-<label>Job Position</label>
-<select name="Job Position" required>
-<option value="">-- Select Job --</option>
-<option>Housekeeping Staff</option>
-<option>Front Desk Receptionist</option>
-<option>Waiter / Waitress</option>
-<option>Executive Chef / Cook</option>
-<option>Concierge & Guest Service</option>
-<option>Security Officer</option>
-<option>Spa & Wellness Therapist</option>
-<option>Barista / Bartender</option>
-</select>
-
-<button type="submit" id="btn">Submit Application</button>
-<div id="ok" class="success">✅ Your application has been submitted. We will contact you soon.</div>
+<button type="submit">Submit Application</button>
+<div id="ok" class="success" style="display:none">✅ تم الإرسال</div>
 </form>
-</div>
 
 <script>
-const list=document.getElementById("countryList");
-const countries=["Egypt","Greece","Nepal","India","Pakistan","Bangladesh","Philippines","Nigeria","Kenya","USA","UK","UAE","Saudi Arabia","Germany","France","Italy"];
-countries.forEach(c=>{
- let o=document.createElement("option");
- o.value=c; o.textContent=c;
- if(c==="Greece") o.selected=true;
- list.appendChild(o);
-});
-
-document.getElementById("jobForm").addEventListener("submit",function(e){
+document.getElementById("jobForm").addEventListener("submit", async function(e){
  e.preventDefault();
- const btn=document.getElementById("btn");
- btn.textContent="Sending..."; btn.disabled=true;
- fetch(this.action,{
-   method:"POST",
-   headers:{"Content-Type":"application/json","Accept":"application/json"},
-   body:JSON.stringify(Object.fromEntries(new FormData(this)))
- })
- .then(res=>res.json())
- .then(()=>{
+ const formData = new FormData(this);
+ const res = await fetch(this.action, {method:"POST", body:formData});
+ if(res.ok){
    document.getElementById("ok").style.display="block";
    this.reset();
-   btn.textContent="Submit Application"; btn.disabled=false;
-   window.scrollTo({top:0,behavior:'smooth'});
- })
- .catch(()=>{
+ } else {
    alert("Error, please try again");
-   btn.textContent="Submit Application"; btn.disabled=false;
- });
+ }
 });
 </script>
-</body>
-</html>
