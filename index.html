@@ -1,78 +1,95 @@
 <!DOCTYPE html>
-<html lang="ar" dir="ltr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>St. George Lycabettus - Careers</title>
+<title>St. George - Careers Demo</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
 body{background:#f8f9fb}
 .header{background:#0a192f;padding:22px 20px;text-align:center;border-bottom:3px solid #c5a880}
-.header h1{font-family:'Playfair Display',serif;color:#fff;font-size:22px}
+.header h1{font-family:'Playfair Display',serif;color:#fff;font-size:21px}
 .header p{color:#c5a880;letter-spacing:2px;font-size:11px;margin-top:5px}
-.card{max-width:560px;margin:20px auto;background:#fff;padding:30px 24px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
-.card h2{font-family:'Playfair Display',serif;color:#0a192f;text-align:center}
-.sub{text-align:center;color:#777;font-size:13px;margin:8px 0 20px}
-label{display:block;margin:14px 0 5px;font-weight:500;color:#0a192f;font-size:13px}
-input,select{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:8px;outline:none}
+.card{max-width:520px;margin:30px auto;background:#fff;padding:35px 28px;border-radius:16px;box-shadow:0 15px 40px rgba(0,0,0,.12)}
+.card h2{font-family:'Playfair Display',serif;text-align:center;color:#0a192f}
+.sub{text-align:center;color:#777;font-size:13px;margin:8px 0 25px}
+label{display:block;margin:14px 0 6px;font-weight:500;font-size:13px;color:#0a192f}
+input,select{width:100%;padding:12px;border:1.2px solid #d1d5db;border-radius:10px;outline:none}
 input:focus,select:focus{border-color:#c5a880}
-button{width:100%;padding:13px;margin-top:20px;background:#0a192f;color:#c5a880;border:none;border-radius:8px;font-weight:600;cursor:pointer}
-.success{display:none;background:#d1fae5;color:#065f46;padding:12px;border-radius:8px;margin-top:15px;text-align:center;font-weight:600}
+button{width:100%;padding:13px;margin-top:20px;background:#0a192f;color:#c5a880;border:none;border-radius:10px;font-weight:600;cursor:pointer}
+.success{display:none;background:#d1fae5;color:#065f46;padding:14px;border-radius:10px;margin-top:18px;text-align:center;font-weight:600}
 </style>
 </head>
 <body>
 <div class="header">
-<h1>St. George Lycabettus Lifestyle Hotel</h1>
-<p>LIFESTYLE HOTEL • ATHENS • GREECE</p>
+<h1>St. George Lycabettus - Careers</h1>
+<p>DEMO APPLICATION PAGE</p>
 </div>
 
 <div class="card">
 <h2>Apply Now</h2>
-<p class="sub">Join our luxury hospitality team</p>
+<p class="sub">Your application will be sent to mosabshareet2222@gmail.com</p>
 
-<form id="jobForm">
+<form id="jobForm" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="c0b49d42-ed1e-4507-b9fc-284082b9961e">
+<input type="hidden" name="subject" value="New Job Application - St George Demo">
+<input type="hidden" name="from_name" value="Careers Demo Form">
+
 <label>Full Name</label>
-<input type="text" name="name" required placeholder="MUSAB ZAKARIA...">
+<input type="text" name="Full Name" required placeholder="MUSAB ZAKARIA">
 
 <label>Email Address</label>
-<input type="email" name="email" required placeholder="name@example.com">
+<input type="email" name="Email" required placeholder="name@example.com">
 
-<label>Phone Number</label>
-<input type="tel" name="phone" required placeholder="+2011...">
+<label>Phone</label>
+<input type="tel" name="Phone" required placeholder="+20...">
 
 <label>Country</label>
-<select name="country" id="countryList" required></select>
+<select name="Country" required>
+<option value="Egypt">Egypt</option>
+<option value="Sudan">Sudan</option>
+<option value="Saudi Arabia">Saudi Arabia</option>
+<option value="UAE">UAE</option>
+<option value="Greece">Greece</option>
+<option value="USA">USA</option>
+<option value="UK">UK</option>
+<option value="India">India</option>
+<option value="Nigeria">Nigeria</option>
+</select>
 
 <label>Job Position</label>
-<select name="job" required>
+<select name="Job Position" required>
 <option value="">-- Select Job --</option>
-<option>Security Officer</option>
 <option>Housekeeping Staff</option>
 <option>Front Desk Receptionist</option>
 <option>Waiter / Waitress</option>
+<option>Security Officer</option>
+<option>Chef / Cook</option>
 </select>
 
 <button type="submit" id="btn">Submit Application</button>
-<div id="ok" class="success">✅ تم الإرسال بنجاح، سنتواصل معك قريباً</div>
+<div id="ok" class="success">✅ تم الإرسال بنجاح! شيك على إيميل mosabshareet2222@gmail.com</div>
 </form>
 </div>
 
 <script>
-// قائمة الدول
-const list=document.getElementById("countryList");
-["Egypt","Greece","Saudi Arabia","UAE","India","Pakistan","Nigeria","USA","UK"].forEach(c=>{
- let o=document.createElement("option"); o.value=c; o.textContent=c;
- if(c==="Egypt") o.selected=true; list.appendChild(o);
-});
-
-// ارسال بدون formsubmit عشان ما يديش Error
-document.getElementById("jobForm").addEventListener("submit",function(e){
+document.getElementById("jobForm").addEventListener("submit", async function(e){
  e.preventDefault();
- document.getElementById("ok").style.display="block";
- document.getElementById("btn").textContent="تم الإرسال";
- // هنا تقدر تربطه بعدين بايميل رسمي
- setTimeout(()=>{ this.reset(); },1000);
+ const btn=document.getElementById("btn");
+ btn.textContent="جاري الإرسال...";
+ btn.disabled=true;
+ const formData=new FormData(this);
+ const res=await fetch("https://api.web3forms.com/submit",{method:"POST",body:formData});
+ if(res.ok){
+   document.getElementById("ok").style.display="block";
+   this.reset();
+   btn.textContent="تم الإرسال بنجاح";
+ }else{
+   alert("Error, try again");
+   btn.textContent="Submit Application";
+   btn.disabled=false;
+ }
 });
 </script>
 </body>
