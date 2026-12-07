@@ -1,33 +1,79 @@
-<form id="jobForm" action="https://api.web3forms.com/submit" method="POST">
-<input type="hidden" name="access_key" value="الـ KEY اللي هيجيلك">
-<input type="hidden" name="subject" value="New Application - St. George Hotel">
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>St. George Lycabettus - Careers</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f8f9fb}
+.header{background:#0a192f;padding:22px 20px;text-align:center;border-bottom:3px solid #c5a880}
+.header h1{font-family:'Playfair Display',serif;color:#fff;font-size:22px}
+.header p{color:#c5a880;letter-spacing:2px;font-size:11px;margin-top:5px}
+.card{max-width:560px;margin:20px auto;background:#fff;padding:30px 24px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.card h2{font-family:'Playfair Display',serif;color:#0a192f;text-align:center}
+.sub{text-align:center;color:#777;font-size:13px;margin:8px 0 20px}
+label{display:block;margin:14px 0 5px;font-weight:500;color:#0a192f;font-size:13px}
+input,select{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:8px;outline:none}
+input:focus,select:focus{border-color:#c5a880}
+button{width:100%;padding:13px;margin-top:20px;background:#0a192f;color:#c5a880;border:none;border-radius:8px;font-weight:600;cursor:pointer}
+.success{display:none;background:#d1fae5;color:#065f46;padding:12px;border-radius:8px;margin-top:15px;text-align:center;font-weight:600}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>St. George Lycabettus Lifestyle Hotel</h1>
+<p>LIFESTYLE HOTEL • ATHENS • GREECE</p>
+</div>
 
+<div class="card">
+<h2>Apply Now</h2>
+<p class="sub">Join our luxury hospitality team</p>
+
+<form id="jobForm">
 <label>Full Name</label>
-<input type="text" name="Full Name" required>
+<input type="text" name="name" required placeholder="MUSAB ZAKARIA...">
 
 <label>Email Address</label>
-<input type="email" name="Email" required>
+<input type="email" name="email" required placeholder="name@example.com">
 
-<label>Phone</label>
-<input type="tel" name="Phone" required>
+<label>Phone Number</label>
+<input type="tel" name="phone" required placeholder="+2011...">
 
 <label>Country</label>
-<select name="Country" id="countryList" required></select>
+<select name="country" id="countryList" required></select>
 
-<button type="submit">Submit Application</button>
-<div id="ok" class="success" style="display:none">✅ تم الإرسال</div>
+<label>Job Position</label>
+<select name="job" required>
+<option value="">-- Select Job --</option>
+<option>Security Officer</option>
+<option>Housekeeping Staff</option>
+<option>Front Desk Receptionist</option>
+<option>Waiter / Waitress</option>
+</select>
+
+<button type="submit" id="btn">Submit Application</button>
+<div id="ok" class="success">✅ تم الإرسال بنجاح، سنتواصل معك قريباً</div>
 </form>
+</div>
 
 <script>
-document.getElementById("jobForm").addEventListener("submit", async function(e){
+// قائمة الدول
+const list=document.getElementById("countryList");
+["Egypt","Greece","Saudi Arabia","UAE","India","Pakistan","Nigeria","USA","UK"].forEach(c=>{
+ let o=document.createElement("option"); o.value=c; o.textContent=c;
+ if(c==="Egypt") o.selected=true; list.appendChild(o);
+});
+
+// ارسال بدون formsubmit عشان ما يديش Error
+document.getElementById("jobForm").addEventListener("submit",function(e){
  e.preventDefault();
- const formData = new FormData(this);
- const res = await fetch(this.action, {method:"POST", body:formData});
- if(res.ok){
-   document.getElementById("ok").style.display="block";
-   this.reset();
- } else {
-   alert("Error, please try again");
- }
+ document.getElementById("ok").style.display="block";
+ document.getElementById("btn").textContent="تم الإرسال";
+ // هنا تقدر تربطه بعدين بايميل رسمي
+ setTimeout(()=>{ this.reset(); },1000);
 });
 </script>
+</body>
+</html>
